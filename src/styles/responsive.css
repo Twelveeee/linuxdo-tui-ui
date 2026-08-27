@@ -1,0 +1,204 @@
+@media (max-width: 1179px) {
+  .linuxdo-tui-shell[data-tui-content-mode="tui"] #main-outlet,
+  .linuxdo-tui-shell[data-tui-content-mode="tui"].tui-route-topic #main-outlet {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-inline: 22px !important;
+  }
+  .tui-nav { transform: translateX(-100%); box-shadow: 18px 0 50px var(--tui-shadow); }
+  .tui-nav.is-mobile-open { transform: translateX(0); }
+  .tui-context { display: none !important; }
+  .tui-context.is-overlay-open {
+    display: block !important;
+    z-index: 1450;
+    inset: auto 16px calc(var(--tui-status-height) + 12px) auto;
+    width: min(380px, calc(100vw - 32px));
+    max-height: min(620px, calc(100vh - var(--tui-top-height) - var(--tui-status-height) - 32px));
+    border: 1px solid var(--tui-border-strong);
+    box-shadow: 0 24px 72px var(--tui-shadow);
+  }
+  .tui-context-close { display: inline-flex; }
+  .tui-status-context { display: inline-flex; }
+  .tui-composer { inset-inline: 0 !important; }
+  .tui-top-tabs { display: none; }
+  .tui-nav-toggle { display: inline-flex; }
+  .tui-topbar { gap: 12px; }
+}
+
+@media (max-width: 759px) {
+  :root { --tui-top-height: 48px; --tui-status-height: 44px; }
+  .linuxdo-tui-shell[data-tui-content-mode="tui"] #main-outlet,
+  .linuxdo-tui-shell[data-tui-content-mode="tui"].tui-route-topic #main-outlet { padding: 12px 10px 44px !important; }
+  .tui-topbar { padding: 0 10px; }
+  .tui-brand { font-size: 15px; }
+  .tui-top-path { overflow: hidden; text-overflow: ellipsis; }
+  .tui-command-button { display: none; }
+  .tui-native-actions { margin-left: auto; }
+  .tui-native-actions button,
+  .tui-native-actions .btn:not(#create-topic) { min-width: 44px; min-height: 44px; padding: 0 6px; }
+  .tui-nav { width: min(86vw, 300px); }
+  .tui-status { gap: 8px; padding: 0 6px; }
+  .tui-mode-chip { min-width: 66px; min-height: 44px; height: 44px; padding: 0 6px; }
+  .tui-status-theme { min-height: 44px; }
+  .tui-status-path { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tui-status-message { display: none; }
+  .tui-command-hints { display: none; }
+  .tui-command-row { min-height: 52px; padding: 6px 8px; }
+  .tui-command-input { min-width: 0; font-size: 16px; }
+  .tui-completion { grid-template-columns: 112px 1fr; padding-inline: 14px; }
+  .tui-route-list .topic-list-header { display: none; }
+  .tui-route-list .topic-list,
+  .tui-route-list .topic-list-body { display: block; width: 100%; }
+  .tui-route-list .tui-list-state,
+  .tui-route-list .tui-list-state > td { display: block; width: 100%; }
+  .tui-route-list .tui-list-skeleton > td { display: grid; grid-template-columns: 42px minmax(0, 1fr); }
+  .tui-route-list .tui-list-skeleton .tui-skeleton-meta { display: none; }
+  .tui-route-list .topic-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 28px;
+    min-height: var(--tui-row-height);
+  }
+  .tui-route-list .topic-list-item > td { min-height: auto; padding: 6px 8px !important; }
+  .tui-route-list .topic-list-item > td.main-link {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 66px;
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .tui-route-list .topic-list-item > td.views { display: none !important; }
+  .tui-route-list .topic-list-item > td.posters {
+    display: flex !important;
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    width: auto !important;
+    min-height: 28px;
+    padding: 0 4px 0 34px !important;
+    font-size: 10px;
+  }
+  .tui-route-list .topic-list-item > td.posters a { min-height: 28px; align-items: center; }
+  .tui-route-list .topic-list-item > td.posts,
+  .tui-route-list .topic-list-item > td.activity {
+    position: static;
+    grid-row: 2;
+    min-height: 28px;
+    padding: 0 8px !important;
+    font-size: 10px;
+  }
+  .tui-route-list .topic-list-item > td.posts { grid-column: 2; }
+  .tui-route-list .topic-list-item > td.activity { grid-column: 3; }
+  .tui-route-list .link-top-line {
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow: hidden;
+  }
+  .tui-route-list .link-top-line .title,
+  .tui-route-list .link-top-line .raw-topic-link { flex: 1 1 auto; }
+  .tui-route-list .link-bottom-line {
+    grid-row: 2;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .tui-route-list .badge-category,
+  .tui-route-list .discourse-tag { display: inline-flex !important; align-items: center; min-height: 24px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tui-route-list .discourse-tag.tui-mobile-overflow-tag,
+  .tui-route-list .discourse-tags > .tui-mobile-overflow-item { display: none !important; }
+  .tui-route-list .tui-mobile-tags-toggle {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 24px;
+    padding: 0 4px;
+    border: 1px solid var(--tui-border);
+    border-radius: 0;
+    color: var(--tui-muted);
+    background: transparent;
+    font: inherit;
+    font-size: 10px;
+  }
+  .tui-route-list .tui-mobile-tags-open .discourse-tag.tui-mobile-overflow-tag,
+  .tui-route-list .tui-mobile-tags-open .discourse-tags > .tui-mobile-overflow-item { display: inline-flex !important; }
+  .tui-route-list .tui-mobile-tags-open,
+  .tui-route-list .tui-mobile-tags-open > td.main-link { min-height: 96px; }
+  .tui-route-list .tui-mobile-tags-open .link-bottom-line { flex-wrap: wrap; overflow: visible; }
+  .tui-row-meta { display: none; }
+  .tui-route-topic .topic-post > article { padding-left: 26px !important; }
+  .tui-conversation-rail { left: 0; width: 26px; }
+  .tui-route-topic .topic-post > .tui-post-notice,
+  .tui-route-topic .topic-post > .post-notice.new-user {
+    width: calc(100% - 26px) !important;
+    margin-left: 26px !important;
+  }
+  .tui-route-topic .topic-post .topic-body { padding: 13px 8px 16px !important; }
+  .tui-route-topic .topic-post .cooked { font-size: 15px; line-height: 1.72; }
+  .tui-route-topic .topic-post .post-controls button,
+  .tui-route-topic .topic-post .actions button {
+    min-height: 44px;
+    height: 44px !important;
+  }
+  .tui-route-topic .topic-post .post-controls .reactions-actions-summary,
+  .tui-route-topic .topic-post .post-controls .discourse-reactions-actions {
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+  .tui-route-topic .topic-post .topic-meta-data,
+  .tui-post-line { gap: 7px; flex-wrap: wrap; }
+  .tui-route-topic .topic-post .topic-meta-data { padding-left: 36px !important; }
+  .tui-post-number,
+  .tui-route-topic .topic-post .topic-meta-data .linuxfloor { width: 32px; }
+  .tui-post-time { margin-left: 0; }
+  .tui-conversation-rail { padding-top: 18px; font-size: 11px; }
+  .tui-route-topic .topic-post :is(.tui-post-actions, .post-menu-area, .post__menu-area) { align-items: flex-start !important; }
+  .tui-route-topic .topic-post :is(.tui-post-actions, .post-menu-area, .post__menu-area)::before { padding-top: 8px; }
+  .tui-route-topic #main-outlet .topic-list .topic-list-header { display: none; }
+  .tui-route-topic #main-outlet .topic-list,
+  .tui-route-topic #main-outlet .topic-list-body { display: block !important; width: 100% !important; }
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.main-link { grid-column: 1 / -1; min-height: 48px; }
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.posters,
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.views { display: none !important; }
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.posts,
+  .tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.activity { min-height: 28px; padding-block: 2px !important; }
+  .tui-overlay-backdrop { padding: 10px; }
+  .tui-palette-item { grid-template-columns: 1fr; gap: 3px; }
+  .tui-help-grid { grid-template-columns: 130px 1fr; font-size: 11px; }
+  .tui-context-backdrop:not([hidden]) {
+    display: block;
+    background: color-mix(in srgb, var(--tui-canvas) 56%, transparent);
+  }
+  .tui-context.is-overlay-open {
+    inset: auto 0 var(--tui-status-height) 0;
+    width: 100%;
+    max-height: min(66vh, 540px);
+    border-inline: 0;
+    border-bottom: 0;
+  }
+  .tui-composer {
+    height: min(62vh, 520px) !important;
+    max-height: calc(100vh - var(--tui-top-height) - var(--tui-status-height)) !important;
+  }
+  .tui-composer .reply-area { padding: 16px 8px 8px !important; overflow: hidden !important; }
+  .tui-composer .d-editor-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(150px, 1fr) minmax(44px, auto);
+    min-height: 0 !important;
+    overflow: auto;
+  }
+  .tui-composer .d-editor-textarea-column,
+  .tui-composer .d-editor-preview-wrapper { width: 100% !important; min-width: 0 !important; }
+  .tui-composer .d-editor-preview-wrapper { min-height: 44px; max-height: 72px; overflow: auto; }
+  .tui-composer .d-editor-button-bar {
+    min-height: 44px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .tui-composer .submit-panel { min-height: 48px; padding-top: 4px !important; }
+  .tui-composer .submit-panel :is(button, .btn) { min-height: 44px; }
+  .tui-composer-open body { padding-bottom: min(62vh, 520px) !important; }
+}

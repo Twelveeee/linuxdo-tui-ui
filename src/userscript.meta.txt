@@ -1,0 +1,17 @@
+// ==UserScript==
+// @name         Linux DO · TUI Shell
+// @namespace    https://github.com/Twelveeee/linuxdo-tui-ui
+// @version      0.1.0
+// @description  为 Linux DO 增加可切换的 TUI 外观、命令行与键鼠导航，同时保留 Discourse 原生交互。
+// @author       Twelveeee, based on work by czm15053
+// @homepageURL  https://github.com/Twelveeee/linuxdo-tui-ui
+// @supportURL   https://github.com/Twelveeee/linuxdo-tui-ui/issues
+// @downloadURL  https://raw.githubusercontent.com/Twelveeee/linuxdo-tui-ui/main/linuxdo-tui.user.js
+// @updateURL    https://raw.githubusercontent.com/Twelveeee/linuxdo-tui-ui/main/linuxdo-tui.user.js
+// @license      MIT
+// @match        https://linux.do/*
+// @grant        window.onurlchange
+// @run-at       document-start
+// @sandbox      DOM
+// @noframes
+// ==/UserScript==

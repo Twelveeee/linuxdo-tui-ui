@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Tampermonkey TUI - Linux DO</title>
+  <link class="dark-scheme" media="all">
+  <style>
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; }
+    body { color:#27313a; background:#f5f7f8; font:15px/1.58 system-ui,sans-serif; }
+    a { color:#2f73b7; }
+    button { min-height:34px; padding:5px 10px; border:1px solid #c9d2d8; border-radius:6px; background:#fff; }
+    .d-header-wrap { height:60px; border-bottom:1px solid #d7dee3; background:#fff; }
+    .d-header .contents { max-width:1180px; height:60px; display:flex; align-items:center; margin:auto; padding:0 20px; }
+    .d-header .panel { margin-left:auto; }
+    .d-header-icons { display:flex; margin:0; padding:0; list-style:none; }
+    #main-outlet-wrapper { display:grid; grid-template-columns:258px minmax(0,1fr); min-height:1000px; }
+    .sidebar-wrapper { grid-column:1; padding:28px 22px; border-right:1px solid #d7dee3; background:#eef2f4; }
+    #main-outlet { grid-column:2; min-width:0; padding:28px; }
+    .container.posts { display:grid; grid-template-columns:minmax(0,3fr) minmax(320px,1fr); }
+    .container.posts > .row { grid-column:1; min-width:0; }
+    #topic-title { margin-bottom:16px; padding-bottom:15px; border-bottom:1px solid #d7dee3; }
+    #topic-title h1 { margin:0 0 8px; font-size:28px; }
+    body:not(.tui-route-topic) .topic-post { margin-bottom:14px; border:1px solid #d7dee3; border-radius:8px; background:#fff; }
+    body:not(.tui-route-topic) .topic-body { padding:18px 20px; }
+    body:not(.tui-route-topic) .topic-meta-data { display:flex; gap:10px; color:#697780; }
+    body:not(.tui-route-topic) .cooked pre { overflow:auto; padding:12px; background:#eef2f4; }
+    body:not(.tui-route-topic) .cooked table { width:100%; border-collapse:collapse; }
+    body:not(.tui-route-topic) .cooked th, body:not(.tui-route-topic) .cooked td { padding:7px 9px; border:1px solid #d7dee3; text-align:left; }
+    body:not(.tui-route-topic) .poll { margin:12px 0; padding:10px; border:1px solid #d7dee3; }
+    body:not(.tui-route-topic) .cooked iframe { max-width:100%; border:1px solid #d7dee3; }
+    body:not(.tui-route-topic) .post-menu-area { padding-top:10px; border-top:1px solid #e5eaed; }
+    body:not(.tui-route-topic) .topic-navigation { margin:18px 0; padding:14px; border:1px solid #d7dee3; background:#fff; }
+    #reply-control { position:fixed; right:5vw; bottom:0; left:5vw; width:90vw; height:360px; background:#fff; }
+    #reply-control.closed { height:0; overflow:hidden; }
+    #reply-control .reply-area { display:flex; flex-direction:column; height:100%; padding:10px 14px; }
+    #reply-control .reply-to { display:flex; align-items:center; justify-content:space-between; min-height:38px; }
+    #reply-control .d-editor { display:flex; flex:1; min-height:0; flex-direction:column; }
+    #reply-control .d-editor-container { display:grid; grid-template-columns:minmax(0,62fr) minmax(0,38fr); flex:1; min-height:0; gap:12px; }
+    #reply-control .d-editor-textarea-column { display:flex; min-width:0; flex-direction:column; }
+    #reply-control .d-editor-textarea-wrapper { flex:1; min-height:0; }
+    #reply-control .d-editor-input { width:100%; height:100%; min-height:120px; }
+    #reply-control .d-editor-preview-wrapper { min-width:0; overflow:auto; }
+    #reply-control .d-editor-preview { min-height:120px; padding:8px; }
+    #reply-control .submit-panel { display:flex; justify-content:flex-end; min-height:44px; }
+    #reply-control .save-or-cancel { display:flex; align-items:center; gap:8px; }
+  </style>
+</head>
+<body class="has-sidebar-page">
+  <div class="d-header-wrap"><header class="d-header"><div class="wrap"><div class="contents"><div class="title"><a href="/">Linux DO</a></div><div class="panel"><ul class="d-header-icons"><li class="search-dropdown"><button class="fk-d-menu__trigger" aria-label="搜索">⌕</button></li><li id="current-user"><button>@twelve</button></li></ul></div></div></div></header></div>
+  <div id="main-outlet-wrapper"><aside class="sidebar-wrapper"><a href="/latest">最新</a></aside><main id="main-outlet"><div class="container posts"><div class="row">
+    <div id="topic-title"><h1 class="fancy-title">用 Tampermonkey 给 LinuxDo 做一套 TUI 交互</h1><div>[开发调优] [userscript] · 18 replies · 2.4k views</div></div>
+    <div class="post-stream">
+      <div class="topic-post" data-post-number="1"><article><div class="topic-body"><div class="topic-meta-data"><div class="names"><span class="full-name"><a data-user-card="twelve">twelve</a></span></div><span class="relative-date">2h</span></div><div class="cooked"><p>为了让 LinuxDo 在终端里也能高效浏览和互动，我用 Tampermonkey 写了一个 userscript，把网页改造成 TUI 界面。</p><p>支持键盘导航、命令模式、内联编辑和原生发帖框。</p><pre><code>// ==UserScript==
+// @name LinuxDo TUI
+// @match https://linux.do/*
+// @grant window.onurlchange</code></pre><aside class="onebox"><header><a href="https://www.tampermonkey.net/">Tampermonkey</a></header><p>复用站点 DOM 与 SPA 导航。</p></aside><table class="md-table"><thead><tr><th>Mode</th><th>Input</th></tr></thead><tbody><tr><td>NORMAL</td><td>j / k</td></tr><tr><td>COMMAND</td><td>/latest</td></tr></tbody></table><div class="poll"><strong>Preferred input</strong><div class="poll-options"><button class="poll-option">Keyboard</button><button class="poll-option">Mouse</button></div></div><iframe class="onebox-video" title="Embedded TUI demo" width="360" height="84" srcdoc="&lt;body style='margin:0;padding:10px;background:#f8fafa;color:#182024;font:14px monospace'&gt;&amp;gt; embedded demo&lt;/body&gt;"></iframe><img alt="TUI layout preview" width="240" height="72" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='72'%3E%3Crect width='240' height='72' fill='%23151817'/%3E%3Cpath d='M12 18h72M12 36h150M12 54h112' stroke='%2369c3c9' stroke-width='4'/%3E%3C/svg%3E"></div><section class="post-menu-area" aria-label="帖子操作"><nav class="post-controls"><div class="actions"><button>赞</button><button class="reply">回复</button><button>更多</button></div></nav><div class="small-user-list who-read"><span class="small-user-list-content" role="list">18 readers</span></div><div class="discourse-boosts__post-menu"><div class="discourse-boosts"><div class="discourse-boosts__list"><span class="discourse-boosts__bubble"><a data-user-card="alice"><img class="avatar" alt="alice" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><span class="discourse-boosts__cooked"><p>合影</p></span></span><span class="discourse-boosts__bubble"><a data-user-card="neo"><img class="avatar" alt="neo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><span class="discourse-boosts__cooked"><p>支持</p></span></span><span class="discourse-boosts__bubble"><a data-user-card="river"><img class="avatar" alt="river" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><span class="discourse-boosts__cooked"><p>有意思</p></span></span><span class="discourse-boosts__bubble"><a data-user-card="twelve"><img class="avatar" alt="twelve" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><span class="discourse-boosts__cooked"><p>收藏</p></span></span><span class="discourse-boosts__bubble"><a data-user-card="operator"><img class="avatar" alt="operator" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><span class="discourse-boosts__cooked"><p>赞</p></span></span></div></div></div></section></div></article></div>
+      <div class="topic-post" data-post-number="11"><article><div class="post-notice new-user"><span>这是新用户的第一篇帖子</span></div><div class="topic-body"><div class="topic-meta-data"><div class="names"><span class="full-name"><a data-user-card="liuzh">liuzh</a></span></div><span class="reply-to-tab">回复 #1</span><span class="relative-date">18m</span></div><div class="cooked"><p>太酷了！键盘体验确实提升很大，请问能否开源？</p></div><section class="post-menu-area" aria-label="帖子操作"><nav class="post-controls"><div class="actions"><button>赞</button><button class="reply">回复</button></div></nav></section></div></article></div>
+      <div class="topic-post" data-post-number="12"><article class="boxed"><div class="post__row row"><div class="topic-body"><div class="post__regular"><div class="topic-meta-data"><div class="names"><span class="full-name"><a data-user-card="neo">neo</a></span></div><span class="reply-to-tab">回复 #1</span><span class="relative-date">8m</span></div><div class="cooked"><p>赞一个！我在用 vimium，配合你的脚本几乎不用鼠标了。</p><blockquote>有考虑适配暖色与浅色主题切换吗？</blockquote></div><section class="post__menu-area post-menu-area clearfix" aria-label="帖子操作"><nav class="post-controls expanded"><div class="reactions-actions-summary"><div class="discourse-reactions-actions has-reactions can-toggle-reaction"><button class="discourse-reactions-counter only-like">1 赞</button></div></div><button class="btn post-action-menu__show-replies show-replies btn-icon-text btn-flat" aria-label="此帖子有 1 条回复">1 个回复</button><div class="actions"><button class="reaction-button">赞</button><button class="post-action-menu__reply" aria-label="回复此帖子">回复</button><button class="post-action-menu__copy-link">复制</button><button>更多</button></div></nav><div class="small-user-list who-read"><span class="small-user-list-content" role="list"><a data-user-card="reader"><img class="avatar" alt="reader" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a></span></div></section></div></div></div></article></div>
+    </div>
+    <div class="topic-navigation"><div class="timeline-container"><div class="topic-timeline">1 / 12 posts</div></div></div>
+    <div id="topic-footer-buttons"><button class="reply btn-primary">回复话题</button></div>
+    <section class="more-topics__container"><h3 class="suggested-topics-title">RELATED SESSIONS</h3><table class="topic-list related-topics"><thead class="topic-list-header"><tr><th class="main-link">主题</th><th class="posters">作者</th><th class="posts">回复</th><th class="views">浏览</th><th class="activity">活动</th></tr></thead><tbody class="topic-list-body"><tr class="topic-list-item" data-topic-id="77"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/related/77">关联话题也应该保持 TUI 层级</a></span><div class="link-bottom-line"><a class="badge-category"><span class="badge-category__name">开发调优</span></a><a class="discourse-tag"><span class="tag-icon">#</span>userscript</a></div></td><td class="posters"><a data-user-card="alice">alice</a></td><td class="posts">8</td><td class="views">320</td><td class="activity">4m</td></tr><tr class="topic-list-item" data-topic-id="78"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/related/78">Discourse 滚动与生命周期</a></span><div class="link-bottom-line"><a class="discourse-tag">discourse</a></div></td><td class="posters"><a data-user-card="neo">neo</a></td><td class="posts">12</td><td class="views">640</td><td class="activity">8m</td></tr></tbody></table></section>
+  </div></div></main></div>
+  <div id="reply-control" class="closed" aria-hidden="true"><button class="grippie" aria-label="调整编辑器大小"></button><div class="reply-area" role="dialog" aria-label="回复编辑器"><div class="reply-to"><span class="reply-details">REPLY TO neo · #12</span><button class="toggle-toolbar">工具栏</button></div><div class="d-editor"><div class="composer-fields"><span class="composer-open-plugin-outlet-container"></span></div><div class="d-editor-container"><div class="d-editor-textarea-column"><div class="d-editor-button-bar"><button>B</button><button>I</button><button>&lt;/&gt;</button><button>link</button><button>upload</button><button>emoji</button></div><div class="d-editor-textarea-wrapper"><textarea class="d-editor-input">我补充一个 Tampermonkey 的实现思路：</textarea></div></div><div class="d-editor-preview-wrapper"><div class="d-editor-preview">Preview</div></div></div></div><div class="submit-panel"><div class="save-or-cancel"><button class="discard-button">取消</button><button class="btn-primary create">回复</button></div></div></div></div>
+</body>
+</html>

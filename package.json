@@ -1,0 +1,39 @@
+{
+  "name": "linuxdo-tui-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A keyboard-first TUI shell for linux.do, delivered as a userscript.",
+  "license": "MIT",
+  "author": "Twelveeee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Twelveeee/linuxdo-tui-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Twelveeee/linuxdo-tui-ui/issues"
+  },
+  "homepage": "https://github.com/Twelveeee/linuxdo-tui-ui#readme",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/verify-build.mjs",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:visual": "npm run build && playwright test tests/visual/tui.spec.js --project=chromium",
+    "test:visual:update": "npm run build && playwright test tests/visual/tui.spec.js --project=chromium --update-snapshots=all",
+    "test:live": "npm run build && node scripts/live-smoke.mjs",
+    "check": "npm run lint && npm test && npm run build && npm run build:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.55.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.39.0",
+    "jsdom": "^26.0.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

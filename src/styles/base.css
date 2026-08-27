@@ -1,0 +1,106 @@
+.linuxdo-tui-shell[data-tui-content-mode="tui"],
+.linuxdo-tui-shell[data-tui-content-mode="tui"] body {
+  min-height: 100%;
+  background: var(--tui-canvas) !important;
+  color: var(--tui-text) !important;
+  font-family: var(--tui-mono) !important;
+}
+
+.tui-shell,
+.tui-command,
+.tui-overlay-backdrop {
+  color: var(--tui-text);
+  font-family: var(--tui-mono);
+}
+
+.linuxdo-tui-shell body {
+  padding-top: var(--tui-top-height) !important;
+  padding-bottom: var(--tui-status-height) !important;
+}
+
+.linuxdo-tui-shell *,
+.linuxdo-tui-shell *::before,
+.linuxdo-tui-shell *::after { box-sizing: border-box; }
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] a,
+.tui-shell a,
+.tui-command a,
+.tui-overlay-backdrop a { color: var(--tui-text); }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] a:hover,
+.tui-shell a:hover,
+.tui-command a:hover,
+.tui-overlay-backdrop a:hover { color: var(--tui-accent); }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] :is(button, input, textarea, select),
+.tui-shell :is(button, input, textarea, select),
+.tui-command :is(button, input, textarea, select),
+.tui-overlay-backdrop :is(button, input, textarea, select) { font: inherit; }
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] :focus-visible,
+.tui-shell :focus-visible,
+.tui-command :focus-visible,
+.tui-overlay-backdrop :focus-visible {
+  outline: 1px solid var(--tui-accent) !important;
+  outline-offset: 2px;
+}
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] ::selection,
+.tui-shell ::selection,
+.tui-command ::selection,
+.tui-overlay-backdrop ::selection { background: color-mix(in srgb, var(--tui-accent) 38%, transparent); }
+:root.tui-theme-transitioning,
+:root.tui-theme-transitioning body,
+:root.tui-theme-transitioning :is(
+  .tui-topbar, .tui-nav, .tui-context, .tui-status, .tui-command, .tui-overlay-backdrop,
+  .tui-palette, .tui-help, #main-outlet, .topic-list-item, .tui-transcript-post, .tui-composer
+) {
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.linuxdo-tui-shell[data-tui-content-mode="tui"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] ::-webkit-scrollbar-track { background: var(--tui-canvas); }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] ::-webkit-scrollbar-thumb { background: var(--tui-border-strong); border: 2px solid var(--tui-canvas); }
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] .d-header-wrap,
+.linuxdo-tui-shell[data-tui-content-mode="tui"] .d-header { height: 0 !important; min-height: 0 !important; overflow: visible; }
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] .d-header .contents > :not(.panel) { display: none !important; }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] .sidebar-wrapper { display: none !important; }
+.linuxdo-tui-shell[data-tui-content-mode="tui"] #main-outlet-wrapper {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0;
+  margin: 0 !important;
+}
+.linuxdo-tui-shell[data-tui-content-mode="tui"] #main-outlet {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 0 0 var(--tui-nav-width) !important;
+  padding: 20px 28px 48px !important;
+  background: var(--tui-canvas);
+}
+.linuxdo-tui-shell[data-tui-content-mode="tui"][data-tui-nav-collapsed="true"] #main-outlet {
+  margin-left: 0 !important;
+}
+
+.linuxdo-tui-shell[data-tui-content-mode="native"] .tui-nav,
+.linuxdo-tui-shell[data-tui-content-mode="native"] .tui-context,
+.linuxdo-tui-shell[data-tui-content-mode="native"] .tui-topbar { display: none !important; }
+.linuxdo-tui-shell[data-tui-content-mode="native"] body { padding-top: 0 !important; }
+.linuxdo-tui-shell[data-tui-content-mode="native"] #main-outlet { margin-bottom: 18px; }
+
+.linuxdo-tui-shell[data-tui-content-mode="tui"] .btn,
+.linuxdo-tui-shell[data-tui-content-mode="tui"] button,
+.tui-shell .btn,
+.tui-shell button,
+.tui-command button,
+.tui-overlay-backdrop button {
+  border-radius: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linuxdo-tui-shell *, .linuxdo-tui-shell *::before, .linuxdo-tui-shell *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

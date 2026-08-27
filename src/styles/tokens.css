@@ -1,0 +1,30 @@
+:root {
+  --tui-canvas: #0d0f0e;
+  --tui-surface: #151817;
+  --tui-surface-raised: #1b1f1d;
+  --tui-text: #e8ebe8;
+  --tui-muted: #a3ada8;
+  --tui-faint: #9ca6a1;
+  --tui-border: #3a413d;
+  --tui-border-strong: #59625d;
+  --tui-accent: #69c3c9;
+  --tui-accent-text: #081010;
+  --tui-selection: #303a31;
+  --tui-hover: #202522;
+  --tui-success: #77b47b;
+  --tui-warning: #d8a24a;
+  --tui-danger: #dc7878;
+  --tui-shadow: #00000070;
+  --tui-nav-width: 224px;
+  --tui-context-width: 264px;
+  --tui-top-height: 52px;
+  --tui-status-height: 36px;
+  --tui-row-height: 44px;
+  --tui-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono",
+    "Noto Sans Mono CJK SC", "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+:root[data-tui-density="comfortable"] { --tui-row-height: 56px; }
+:root.linuxdo-tui-booting { background: var(--tui-canvas); color-scheme: dark; }
+:root.linuxdo-tui-shell[data-tui-content-mode="tui"][data-tui-profile-type="dark"] { color-scheme: dark; }
+:root.linuxdo-tui-shell[data-tui-content-mode="tui"][data-tui-profile-type="light"] { color-scheme: light; }

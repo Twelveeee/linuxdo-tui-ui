@@ -1,0 +1,551 @@
+.linuxdo-tui-shell[data-tui-content-mode="tui"].tui-route-topic #main-outlet {
+  margin-right: var(--tui-context-width) !important;
+  max-width: none !important;
+}
+.tui-route-topic .container.posts {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.tui-route-topic .container.posts > .row {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.tui-route-topic #topic-title { margin: 0 0 12px; padding: 0 0 14px; border-bottom: 1px solid var(--tui-border); }
+.tui-route-topic #topic-title h1,
+.tui-route-topic #topic-title .fancy-title { color: var(--tui-text) !important; font-size: 20px !important; line-height: 1.45; letter-spacing: -0.02em; }
+.tui-route-topic .post-stream { max-width: 980px; margin: 0 auto; }
+.tui-route-topic :is(#topic-footer-buttons, #topic-footer-main-buttons, .topic-footer-main-buttons) {
+  display: flex !important;
+  justify-content: flex-end;
+  width: min(980px, 100%) !important;
+  max-width: 980px !important;
+  margin: 16px auto 0 !important;
+  padding: 0 !important;
+}
+.tui-route-topic :is(#topic-footer-buttons, #topic-footer-main-buttons, .topic-footer-main-buttons) :is(button, .btn) {
+  min-height: 38px;
+  color: var(--tui-warning) !important;
+  background: transparent !important;
+  border: 1px solid var(--tui-warning) !important;
+  border-radius: 0 !important;
+}
+.tui-route-topic :is(#topic-footer-buttons, #topic-footer-main-buttons, .topic-footer-main-buttons) :is(button, .btn):is(:hover, :focus-visible) {
+  color: var(--tui-accent-text) !important;
+  background: var(--tui-warning) !important;
+}
+.tui-route-topic :is(.topic-navigation, .timeline-container, .topic-timeline, .topic-progress, .progress-back-container) {
+  display: none !important;
+}
+.tui-route-topic .topic-post {
+  position: relative;
+  width: 100% !important;
+  min-width: 0;
+  border-bottom: 1px solid var(--tui-border);
+  background: transparent;
+}
+.tui-route-topic .topic-post > article {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 0 0 42px !important;
+}
+.tui-route-topic .topic-post > article > :not(.tui-conversation-rail),
+.tui-route-topic .topic-post > article > .post__row,
+.tui-route-topic .topic-post > article > .row {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+.tui-route-topic .topic-post > article > .post__row,
+.tui-route-topic .topic-post > article > .row { display: block !important; }
+.tui-route-topic .topic-post.tui-selected {
+  background: var(--tui-selection);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tui-warning) 64%, transparent);
+}
+.tui-conversation-rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  justify-content: center;
+  width: 42px;
+  padding-top: 21px;
+  color: var(--tui-faint);
+  font-weight: 700;
+}
+.tui-conversation-rail::after {
+  content: "";
+  position: absolute;
+  top: 42px;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--tui-border);
+}
+.tui-route-topic .topic-post.tui-selected .tui-conversation-rail { color: var(--tui-warning); }
+.tui-route-topic .topic-post .topic-avatar { display: none !important; }
+.tui-route-topic .topic-post .topic-body {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 16px 18px 18px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post :is(.post__regular, .regular) {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+.tui-route-topic .topic-post .topic-meta-data,
+.tui-post-line {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 10px;
+  color: var(--tui-muted);
+  font-size: 12px;
+}
+.tui-route-topic .topic-post .topic-meta-data {
+  min-height: 18px;
+  margin-bottom: 8px;
+  padding-left: 42px !important;
+}
+.tui-post-number,
+.tui-route-topic .topic-post .topic-meta-data .linuxfloor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  color: var(--tui-warning);
+  font-variant-numeric: tabular-nums;
+}
+.tui-post-author { color: var(--tui-text); font-weight: 700; }
+.tui-post-reply { color: var(--tui-muted); }
+.tui-post-time { margin-left: auto; color: var(--tui-muted); }
+.tui-route-topic .topic-post .cooked {
+  max-width: 80ch;
+  color: var(--tui-text) !important;
+  font-family: var(--tui-mono);
+  font-size: 14px;
+  line-height: 1.72;
+}
+.tui-route-topic .topic-post .cooked :is(h1, h2, h3, h4) { color: var(--tui-text); font-family: var(--tui-mono); }
+.tui-route-topic .topic-post .cooked :is(blockquote, aside.quote) { margin-left: 0; padding: 10px 14px; border-left: 2px solid var(--tui-accent); background: var(--tui-surface); color: var(--tui-muted); }
+.tui-route-topic .topic-post .cooked pre { border: 1px solid var(--tui-border); border-radius: 0; background: var(--tui-surface) !important; }
+.tui-route-topic .topic-post .cooked code { color: var(--tui-warning); background: var(--tui-surface); }
+.tui-route-topic .topic-post .cooked img { max-width: 100%; border: 1px solid var(--tui-border); }
+.tui-route-topic .topic-post .cooked table { width: 100%; border-collapse: collapse; }
+.tui-route-topic .topic-post .cooked :is(th, td) { padding: 7px 9px; border: 1px solid var(--tui-border); text-align: left; }
+.tui-route-topic .topic-post .cooked th { color: var(--tui-warning); background: var(--tui-surface); }
+.tui-route-topic .topic-post .cooked :is(iframe, video) { max-width: 100%; border: 1px solid var(--tui-border); background: var(--tui-surface); }
+.tui-route-topic .topic-post .cooked .poll { margin-block: 12px; padding: 10px 12px; border: 1px solid var(--tui-border); background: var(--tui-surface); }
+.tui-route-topic .topic-post .cooked :is(button, .btn) {
+  color: var(--tui-text) !important;
+  background: var(--tui-surface-raised) !important;
+  border: 1px solid var(--tui-border-strong) !important;
+}
+.tui-route-topic .topic-post .cooked :is(button, .btn):is(:hover, :focus-visible) {
+  color: var(--tui-accent) !important;
+  background: var(--tui-hover) !important;
+}
+.tui-route-topic .tui-post-notice,
+.tui-route-topic .post-notice.new-user {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px dashed var(--tui-border) !important;
+  border-radius: 0 !important;
+  color: var(--tui-muted) !important;
+  background: color-mix(in srgb, var(--tui-warning) 5%, transparent) !important;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.tui-route-topic .tui-post-notice::before,
+.tui-route-topic .post-notice.new-user::before {
+  content: "[notice]";
+  flex: 0 0 auto;
+  color: var(--tui-warning);
+}
+.tui-route-topic .topic-post > .tui-post-notice,
+.tui-route-topic .topic-post > .post-notice.new-user {
+  width: calc(100% - 42px) !important;
+  margin-left: 42px !important;
+}
+.tui-route-topic .topic-post .tui-post-actions,
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label="帖子操作"],
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label="Post actions"] {
+  position: static !important;
+  float: none !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center !important;
+  gap: 7px 10px;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 10px 0 0 !important;
+  padding: 7px 0 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--tui-border) 72%, transparent) !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post .tui-post-actions::before,
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label="帖子操作"]::before,
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label="Post actions"]::before {
+  content: "[actions]";
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--tui-faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.tui-route-topic .topic-post .tui-post-actions-bar,
+.tui-route-topic .topic-post :is(
+  .post-controls,
+  nav[aria-label="帖子操作"], nav[aria-label="Post actions"], nav[aria-label="Post controls"],
+  [role="toolbar"][aria-label="帖子操作"], [role="toolbar"][aria-label="Post actions"]
+) {
+  position: static !important;
+  float: none !important;
+  display: flex !important;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 3px;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post .tui-post-actions-bar .actions,
+.tui-route-topic .topic-post .post-controls .actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 3px;
+  width: 100% !important;
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.tui-route-topic .topic-post .post-controls > :is(.reactions-actions-summary, .actions, button) {
+  align-self: center !important;
+  margin-block: 0 !important;
+}
+.tui-route-topic .topic-post .post-controls .reactions-actions-summary,
+.tui-route-topic .topic-post .post-controls .discourse-reactions-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+}
+.tui-route-topic .topic-post .tui-post-actions :is(button, .btn),
+.tui-route-topic .topic-post .post-controls :is(button, .btn),
+.tui-route-topic .topic-post .actions :is(button, .btn) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 32px;
+  min-height: 32px;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 4px 7px !important;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+.tui-route-topic .topic-post .tui-post-actions :is(button, .btn):is(:hover, :focus-visible),
+.tui-route-topic .topic-post .post-controls :is(button, .btn):is(:hover, :focus-visible),
+.tui-route-topic .topic-post .actions :is(button, .btn):is(:hover, :focus-visible) {
+  color: var(--tui-warning) !important;
+  background: var(--tui-hover) !important;
+  border-color: var(--tui-border) !important;
+}
+.tui-route-topic .topic-post .tui-post-actions :is(.d-icon, svg),
+.tui-route-topic .topic-post .post-controls :is(.d-icon, svg) { width: 14px; height: 14px; }
+.tui-route-topic .topic-post .tui-post-actions > :is(.small-user-list, .who-read),
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label] > :is(.small-user-list, .who-read) {
+  position: static !important;
+  float: none !important;
+  grid-column: 1 / -1;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: 38px;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  white-space: nowrap;
+}
+.tui-route-topic .topic-post .tui-post-actions > .discourse-boosts__post-menu,
+.tui-route-topic .topic-post :is(.post-menu-area, .post__menu-area)[aria-label] > .discourse-boosts__post-menu {
+  position: static !important;
+  float: none !important;
+  grid-column: 1 / -1;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: 82px;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 1px solid var(--tui-border) !important;
+  background: var(--tui-surface) !important;
+  scrollbar-gutter: stable;
+}
+.tui-route-topic .topic-post .discourse-boosts__post-menu :is(.discourse-boosts, .discourse-boosts__list) {
+  display: flex !important;
+  align-items: center;
+  flex-flow: row nowrap !important;
+  gap: 4px;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 5px !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post .discourse-boosts__list > :not(.discourse-boosts__bubble, .discourse-boosts__cooked) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 180px;
+  min-height: 28px;
+  margin: 0 !important;
+  padding: 3px 6px !important;
+  overflow: hidden;
+  border: 1px solid var(--tui-border) !important;
+  border-radius: 0 !important;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tui-route-topic .topic-post .discourse-boosts__list > .discourse-boosts__bubble {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  flex: 0 0 auto !important;
+  gap: 4px;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 180px;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 3px 6px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--tui-border) !important;
+  border-radius: 0 !important;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.tui-route-topic .topic-post .discourse-boosts__bubble > a[data-user-card] {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post .discourse-boosts__bubble > .discourse-boosts__cooked {
+  display: block !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tui-route-topic .topic-post .discourse-boosts__cooked > :is(p, span) {
+  margin: 0 !important;
+  color: inherit !important;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tui-route-topic .topic-post .discourse-boosts__list :is(img, .avatar) {
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 4px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  vertical-align: middle;
+}
+.tui-route-topic .topic-post .small-user-list > .small-user-list-content {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  width: max-content !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  color: var(--tui-muted) !important;
+  background: transparent !important;
+}
+.tui-route-topic .topic-post .small-user-list .small-user-list-content > a[data-user-card] {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.tui-route-topic .topic-post .small-user-list .small-user-list-content img.avatar {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  border: 1px solid var(--tui-border) !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+.tui-route-topic #main-outlet .topic-list {
+  width: min(980px, 100%) !important;
+  max-width: 980px !important;
+  margin: 24px auto 0 !important;
+  border-collapse: collapse;
+  color: var(--tui-text);
+  background: transparent !important;
+}
+.tui-route-topic .more-topics__container :is(h3, .more-topics__title, .suggested-topics-title) {
+  width: min(980px, 100%);
+  max-width: 980px;
+  margin: 24px auto 0;
+  padding: 8px 10px;
+  border-block: 1px solid var(--tui-border);
+  color: var(--tui-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: left;
+}
+.tui-route-topic .more-topics__container .topic-list { margin-top: 0 !important; }
+.tui-route-topic #main-outlet .topic-list .topic-list-header tr,
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1fr) 96px 64px 64px 88px;
+  align-items: stretch;
+  width: 100% !important;
+  border-bottom: 1px solid var(--tui-border);
+  background: transparent !important;
+}
+.tui-route-topic #main-outlet .topic-list .topic-list-header th,
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td {
+  display: flex !important;
+  align-items: center;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 42px;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.tui-route-topic #main-outlet .topic-list .topic-list-header th {
+  color: var(--tui-faint);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item:hover { background: var(--tui-hover) !important; }
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item > td.main-link {
+  display: grid !important;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item :is(.link-top-line, .link-bottom-line) {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item :is(.title, .raw-topic-link) {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tui-text) !important;
+  text-overflow: ellipsis;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item .link-bottom-line { color: var(--tui-muted); font-size: 10px; }
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item :is(.posters, .posts, .views, .activity) {
+  justify-content: flex-end;
+  color: var(--tui-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item .posters a:not(:first-child),
+.tui-route-topic #main-outlet .topic-list-body > .topic-list-item :is(.tag-icon, .d-icon) { display: none !important; }
+
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked img { opacity: 0.08; max-height: 64px; object-fit: cover; transition: opacity 120ms ease, max-height 120ms ease; }
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked :is(a:hover, a:focus-within) img,
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked img:hover,
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked img:focus { opacity: 1; max-height: none; }
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked a:has(img)::before,
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked .tui-media-link {
+  display: block;
+  margin-block: 5px;
+  color: var(--tui-accent);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+:root[data-tui-media-mode="focus"] .tui-route-topic .topic-post .cooked a:has(img)::before { content: "[media] " attr(href); }
+:root[data-tui-media-mode="links"] .tui-route-topic .topic-post .cooked img { display: none !important; }
+.tui-media-link { display: none; }
+:root[data-tui-media-mode="links"] .tui-route-topic .topic-post .cooked a:has(img)::after { content: "[media] " attr(href); display: inline; color: var(--tui-accent); overflow-wrap: anywhere; }
+:root[data-tui-media-mode="links"] .tui-route-topic .topic-post .cooked .tui-media-link { display: inline; color: var(--tui-accent); overflow-wrap: anywhere; }

@@ -1,0 +1,128 @@
+.tui-composer {
+  position: fixed !important;
+  inset: auto 0 var(--tui-status-height) var(--tui-nav-width) !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: clamp(300px, var(--composer-height, 42vh), calc(100vh - var(--tui-top-height) - var(--tui-status-height) - 16px)) !important;
+  max-height: calc(100vh - var(--tui-top-height) - var(--tui-status-height) - 16px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  z-index: 1050 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--tui-warning) !important;
+  border-radius: 0 !important;
+  background: var(--tui-canvas) !important;
+  color: var(--tui-text) !important;
+  box-shadow: 0 -18px 50px var(--tui-shadow) !important;
+}
+.linuxdo-tui-shell[data-tui-nav-collapsed="true"] .tui-composer { left: 0 !important; }
+
+.tui-composer > .grippie,
+.tui-composer > .d-resize-separator.grippie {
+  position: absolute !important;
+  z-index: 2;
+  inset: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 12px !important;
+  min-height: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tui-border) !important;
+  background: var(--tui-surface) !important;
+  cursor: ns-resize;
+}
+
+.tui-composer :is(.reply-area, .composer-editor, .d-editor, .d-editor-container, .composer-fields, .composer-footer) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+.tui-composer .reply-area {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 18px 14px 10px !important;
+  overflow: visible !important;
+  background: var(--tui-canvas) !important;
+}
+.tui-composer :is(.composer-editor, .d-editor) {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  flex-direction: column !important;
+}
+.tui-composer .d-editor {
+  background: var(--tui-canvas) !important;
+}
+.tui-composer :is(.composer-fields, .composer-footer, .submit-panel, .reply-to, .composer-popup-container) {
+  background: var(--tui-canvas) !important;
+}
+.tui-composer .d-editor-container {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+.tui-composer :is(.reply-to, .composer-fields, .composer-footer, .submit-panel) { flex: 0 0 auto !important; }
+.tui-composer .d-editor-textarea-column,
+.tui-composer .d-editor-preview-wrapper { min-width: 0 !important; }
+.tui-composer .d-editor-textarea-wrapper,
+.tui-composer .d-editor-preview { min-height: 120px; }
+.tui-composer :is(.d-editor-textarea-wrapper, .d-editor-preview-wrapper, .d-editor-preview) {
+  border-color: var(--tui-border) !important;
+  border-radius: 0 !important;
+  background: var(--tui-canvas) !important;
+  color: var(--tui-text) !important;
+}
+.tui-composer .d-editor-input {
+  width: 100% !important;
+  min-height: 118px !important;
+  color: var(--tui-text) !important;
+  background: transparent !important;
+  caret-color: var(--tui-warning);
+  line-height: 1.65;
+}
+.tui-composer .d-editor-button-bar {
+  min-height: 36px;
+  border-color: var(--tui-border) !important;
+  background: var(--tui-surface) !important;
+}
+.tui-composer .submit-panel {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 42px;
+  margin: 0 !important;
+  padding: 4px 0 0 !important;
+  border-color: var(--tui-border) !important;
+}
+.tui-composer .save-or-cancel { display: flex !important; align-items: center; gap: 8px; }
+.tui-composer button { min-height: 36px; border-radius: 0 !important; }
+.tui-composer button:not(.btn-primary),
+.tui-composer .btn:not(.btn-primary) {
+  color: var(--tui-text) !important;
+  background: var(--tui-surface) !important;
+  border: 1px solid var(--tui-border) !important;
+}
+.tui-composer .d-editor-button-bar :is(button, .btn):not(.btn-primary) { border-color: transparent !important; }
+.tui-composer :is(button, .btn):not(.btn-primary):is(:hover, :focus-visible) {
+  color: var(--tui-accent) !important;
+  background: var(--tui-hover) !important;
+  border-color: var(--tui-border-strong) !important;
+}
+.tui-composer .btn-primary {
+  min-width: 80px;
+  color: var(--tui-warning) !important;
+  background: transparent !important;
+  border: 1px solid var(--tui-warning) !important;
+}
+.tui-composer .btn-primary:hover { color: var(--tui-accent-text) !important; background: var(--tui-warning) !important; }
+.tui-composer :is(.fk-d-menu, .select-kit-body, .autocomplete, .composer-popup) { z-index: 1080 !important; }
+.tui-composer-open body { padding-bottom: max(42vh, var(--tui-status-height)) !important; }
+.tui-composer-open .tui-status { border-top-color: var(--tui-warning); }

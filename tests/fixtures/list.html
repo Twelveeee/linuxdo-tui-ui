@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Latest - Linux DO</title>
+  <link class="dark-scheme" media="all">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { color:#27313a; background:#f5f7f8; font:15px/1.45 system-ui,sans-serif; }
+    a { color:#2f73b7; }
+    button { min-height:34px; padding:5px 10px; border:1px solid #c9d2d8; border-radius:6px; background:#fff; }
+    .d-header-wrap { height:60px; border-bottom:1px solid #d7dee3; background:#fff; }
+    .d-header .contents { max-width:1180px; height:60px; display:flex; align-items:center; margin:auto; padding:0 20px; }
+    .d-header .panel { margin-left:auto; }
+    .d-header-icons { display:flex; gap:8px; margin:0; padding:0; list-style:none; }
+    #main-outlet-wrapper { display:grid; grid-template-columns:258px minmax(0,1fr); width:calc(100% - 80px); max-width:1592px; min-height:1000px; margin:auto; }
+    .sidebar-wrapper { grid-column:1; display:flex; flex-direction:column; gap:10px; padding:28px 22px; border-right:1px solid #d7dee3; background:#eef2f4; }
+    #main-outlet { grid-column:2; min-width:0; padding:28px; }
+    .alert-global-notice { display:block; margin-bottom:14px; padding:10px 12px; border:1px solid #d7dee3; background:#fff; }
+    .welcome-banner__title { margin-bottom:16px; font-size:32px; line-height:38.4px; }
+    .show-more { position:absolute; left:50%; z-index:3; width:max-content; transform:translateX(-50%); }
+    .show-more .alert { position:relative; display:flex; padding:10px 16px; border:1px solid #d7dee3; background:#fff; }
+    .list-controls { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .list-controls button { margin-left:auto; }
+    table { width:100%; border-spacing:0; background:#fff; }
+    .topic-list th,.topic-list td { padding:11px 12px; border-bottom:1px solid #dfe5e8; text-align:left; }
+    .topic-list th { color:#697780; font-size:12px; }
+    .link-top-line,.link-bottom-line { display:flex; align-items:center; gap:8px; }
+    .discourse-tags { display:block; margin:10px 0; padding-left:18px; }
+    .topic-list .posters { width:146px; }
+    .topic-navigation { min-height:280px; margin-top:18px; border:1px solid #d7dee3; }
+    #user-card { position:fixed; width:624px; height:0; overflow:hidden; }
+    .posters img { display:none; }
+    .posters a::after { content:attr(data-user-card); }
+    .title > a { color:#1f2b33; font-size:20px; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body class="has-sidebar-page">
+  <div id="user-card" role="dialog"></div>
+  <div class="d-header-wrap"><header class="d-header"><div class="wrap"><div class="contents">
+    <div class="title"><a href="/">Linux DO</a></div>
+    <div class="panel"><ul class="d-header-icons"><li class="search-dropdown"><button class="fk-d-menu__trigger" aria-label="搜索">⌕</button></li><li id="current-user"><button aria-label="账户">@twelve</button></li></ul></div>
+  </div></div></header></div>
+  <div id="main-outlet-wrapper">
+    <aside class="sidebar-wrapper"><a href="/latest">最新</a><a href="/hot">热门</a></aside>
+    <main id="main-outlet">
+      <section class="welcome-banner --location-above-topic-content"><div class="custom-search-banner-wrap welcome-banner__wrap"><div class="welcome-banner__title">Where possible begins</div><div class="search-menu welcome-banner__search-menu"><form><input aria-label="搜索"></form></div></div></section>
+      <div class="alert-global-notice">真诚、友善、专业，共建社区。</div>
+      <div class="list-controls"><a href="/latest">最新</a><a href="/hot">热门</a><a href="/new">新话题</a><button id="create-topic">+ topic</button></div>
+      <div class="show-more has-topics"><a class="alert alert-info clickable" href=""><span>查看 24 个新的或更新的话题</span></a></div>
+      <table class="topic-list"><thead class="topic-list-header"><tr><th class="main-link">SUBJECT</th><th class="posters">AUTHOR</th><th class="posts">REPLIES</th><th class="views">VIEWS</th><th class="activity">UPDATED</th></tr></thead><tbody class="topic-list-body">
+        <tr class="topic-list-item pinned" data-topic-id="8421"><td class="main-link"><span class="link-top-line"><span class="topic-statuses"><svg class="d-icon"><use href="#thumbtack"></use></svg></span><a class="title raw-topic-link" href="/t/systemd/8421">用 systemd 打造可靠的 Linux 服务</a></span><div class="link-bottom-line"><a class="badge-category__wrapper"><span class="badge-category"><svg class="d-icon"><use href="#code"></use></svg><span class="badge-category__name">开发调优</span></span></a><ul class="discourse-tags"><li><a class="discourse-tag box"><span class="tag-icon"><svg class="d-icon"><use href="#tag"></use></svg></span>linux</a></li><li><a class="discourse-tag box"><span class="tag-icon"><svg class="d-icon"><use href="#tag"></use></svg></span>systemd</a></li></ul></div></td><td class="posters"><a data-user-card="twelve"><img alt="twelve"></a><a data-user-card="neo"><img alt="neo"></a></td><td class="posts"><span class="number">57</span></td><td class="views"><span class="number">4.8k</span></td><td class="activity"><span>1h</span></td></tr>
+        <tr class="topic-list-item unseen-topic" data-topic-id="8419"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/python/8419">如何优雅地在 Linux 上管理多版本 Python 环境？</a></span><div class="link-bottom-line"><a class="badge-category__wrapper"><span class="badge-category"><span class="badge-category__name">开发调优</span></span></a><ul class="discourse-tags"><li><a class="discourse-tag box"><span class="tag-icon">◆</span>python</a></li></ul></div></td><td class="posters"><a data-user-card="liuzh"><img alt="liuzh"></a></td><td class="posts"><span class="number">42</span></td><td class="views"><span class="number">2.1k</span></td><td class="activity"><span>10m</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8418"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/nginx/8418">Nginx 配置 HTTPS 与 HTTP/3 的最佳实践</a></span><div class="link-bottom-line"><a class="badge-category__wrapper"><span class="badge-category"><span class="badge-category__name">网络</span></span></a><ul class="discourse-tags"><li><a class="discourse-tag box">nginx</a></li><li><a class="discourse-tag box">http3</a></li></ul></div></td><td class="posters"><a data-user-card="badkiddie"><img alt="badkiddie"></a></td><td class="posts"><span class="number">18</span></td><td class="views"><span class="number">1.3k</span></td><td class="activity"><span>35m</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8417"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/arch/8417">Arch Linux 安装后的必做配置清单</a></span><div class="link-bottom-line"><ul class="discourse-tags"><li><a class="discourse-tag box">arch</a></li></ul></div></td><td class="posters"><a data-user-card="fy7a"><img alt="fy7a"></a></td><td class="posts"><span class="number">31</span></td><td class="views"><span class="number">2.6k</span></td><td class="activity"><span>2h</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8416"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/docker/8416">Docker Compose 常见坑与排查技巧</a></span><div class="link-bottom-line"><ul class="discourse-tags"><li><a class="discourse-tag box">docker</a></li></ul></div></td><td class="posters"><a data-user-card="seanchen"><img alt="seanchen"></a></td><td class="posts"><span class="number">26</span></td><td class="views"><span class="number">1.7k</span></td><td class="activity"><span>3h</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8415"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/kernel/8415">Linux 内核 6.8 有哪些值得关注的变化？</a></span><div class="link-bottom-line"><ul class="discourse-tags"><li><a class="discourse-tag box">kernel</a></li></ul></div></td><td class="posters"><a data-user-card="unkn0w"><img alt="unkn0w"></a></td><td class="posts"><span class="number">14</span></td><td class="views"><span class="number">1.1k</span></td><td class="activity"><span>4h</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8414"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/btrfs/8414">使用 Btrfs 快照实现系统回滚</a></span><div class="link-bottom-line"><ul class="discourse-tags"><li><a class="discourse-tag box">storage</a></li></ul></div></td><td class="posters"><a data-user-card="orangee"><img alt="orangee"></a></td><td class="posts"><span class="number">33</span></td><td class="views"><span class="number">2.0k</span></td><td class="activity"><span>5h</span></td></tr>
+        <tr class="topic-list-item" data-topic-id="8413"><td class="main-link"><span class="link-top-line"><a class="title raw-topic-link" href="/t/wireguard/8413">WireGuard 组网实践：异地多节点互联</a></span><div class="link-bottom-line"></div></td><td class="posters"><a data-user-card="nally"><img alt="nally"></a></td><td class="posts"><span class="number">22</span></td><td class="views"><span class="number">1.5k</span></td><td class="activity"><span>6h</span></td></tr>
+      </tbody></table>
+      <div class="topic-navigation"><div class="timeline-container"><div class="topic-timeline">list route timeline residue</div></div></div>
+    </main>
+  </div>
+</body>
+</html>
